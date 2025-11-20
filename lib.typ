@@ -46,14 +46,14 @@
     indent: 0em, // indent bullets
     body-indent: 1.5em, // space between bullets and text
     marker: (
-      place(text(1.5em, font: "Symbol", baseline: -0.1em)[•]),
-      place(text(1.9em, font: "Symbol", baseline: -0.23em)[◦]),
+      place(text(1.3em, font: "Symbol", baseline: -0.07em)[•]),
+      place(text(1.5em, font: "Symbol", baseline: -0.17em)[◦]),
       place(text(0.7em, font: "Symbol", baseline: 0.1em)[■]),
     ),
   )
 
   // Set margin between bullets for tight lists
-  show list.where(tight:true): set list(spacing: .3em)
+  show list.where(tight:true): set list(spacing: .5em)
 
   // Set margin between bullets for non-tight lists
   show list.where(tight:false): set list(spacing: 1.2em)
