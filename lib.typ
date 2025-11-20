@@ -9,6 +9,13 @@
       text(1.4em, color, [‣], baseline: -2pt),
     ),
   )
+
+  // Set margin between bullets for tight lists
+  show list.where(tight:true): set list(spacing: .4em)
+
+  // Set margin between bullets for non-tight lists
+  show list.where(tight:false): set list(spacing: 1.3em)
+
   body
 }
 
@@ -24,18 +31,33 @@
       // text(.8em, color, [♦],  baseline: 1pt),
     ),
   )
+
+  // Set margin between bullets for tight lists
+  show list.where(tight:true): set list(spacing: .6em)
+
+  // Set margin between bullets for non-tight lists
+  show list.where(tight:false): set list(spacing: 1.4em)
+
   body
 }
 
 #let format_enum_word(body) = {
   set list(
-    indent: 1em, // indent bullets
+    indent: 0em, // indent bullets
+    body-indent: 1.5em, // space between bullets and text
     marker: (
-      text(1.5em, [•], baseline: -3pt), // make bullets larger and fix spacing
-      text(1.5em, [◦], baseline: -3pt),
-      text(0.7em, [▪]),
+      place(text(1.5em, font: "Symbol", baseline: -0.1em)[•]),
+      place(text(1.9em, font: "Symbol", baseline: -0.23em)[◦]),
+      place(text(0.7em, font: "Symbol", baseline: 0.1em)[■]),
     ),
   )
+
+  // Set margin between bullets for tight lists
+  show list.where(tight:true): set list(spacing: .3em)
+
+  // Set margin between bullets for non-tight lists
+  show list.where(tight:false): set list(spacing: 1.2em)
+
   body
 }
 
