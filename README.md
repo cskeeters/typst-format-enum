@@ -5,7 +5,7 @@ A typst library for formatting enumerated lists.  See [demo.pdf](demo.pdf) for a
 Import the package.
 
 ```typst
-#import "@local/format-enum:0.1.0": *
+#import "@local/format-enum:0.2.0": *
 ```
 
 Use one of the following for format an enum
