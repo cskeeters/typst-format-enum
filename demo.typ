@@ -1,4 +1,4 @@
-#import "@local/format-enum:0.1.0": *
+#import "@local/format-enum:0.2.0": *
 
 #{
   align(center, text(size: 2em, weight: 900, [Typst Package for Enums]))
@@ -6,14 +6,14 @@
 }
 
 *Package Name*: format-enum \
-*Package Version*: 0.1.0 \
+*Package Version*: 0.2.0 \
 
 = Usage
 
 Import the package.
 
 ```typst
-#import "@local/format-enum:0.1.0": *
+#import "@local/format-enum:0.2.0": *
 ```
 
 Use one of the following for format an enum
@@ -47,8 +47,11 @@ Then make a enum (Bulleted List) as normal.
 #show: format_enum_unicode.with(color: red.darken(45%))
 
 - Level 1
+- Level 1
   - Level 2
     - Level 3
+- Level 1
+- Level 1
 
 
 = Diamonds
