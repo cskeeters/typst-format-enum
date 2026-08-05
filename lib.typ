@@ -1,17 +1,8 @@
 // ▪ ‣ -- ⏺ ● ◦ • ⚫ ⬤ 🌑 ⁃ ❧ ❧ ●
 
-#let format_enum_unicode(color: black, body) = {
-  set list(
-    indent: 1em, // indent bullets
-    marker: (
-      text(1.3em, color, [•],  baseline: -2pt),
-      text(.6em, color, [○], baseline: 2pt),
-      text(1.4em, color, [‣], baseline: -2pt),
-    ),
-  )
-
+#let format-list-default_spacing(body) = {
   // Set margin between bullets for tight lists
-  show list.where(tight:true): set list(spacing: .4em)
+  show list.where(tight:true): set list(spacing: .6em)
 
   // Set margin between bullets for non-tight lists
   show list.where(tight:false): set list(spacing: 1.3em)
@@ -19,49 +10,60 @@
   body
 }
 
-#let format_enum_diamonds(color: black, body) = {
+#let format-list-unicode(color: black, indent:1em, body-indent: 0.5em, body) = {
   set list(
-    indent: 1em, // indent bullets
+    indent: indent,            // indent bullets
+    body-indent: body-indent,  // Text indent (not including marker width)
     marker: (
-      text(.6em, color, [❖],  baseline: 1.5pt),
-      text(.6em, color, font: "Noto Serif", [◈], baseline: 1pt),
-      text(.6em, color, font: "Noto Serif", [⟐], baseline: 1.2pt),
+      text(0.8em, color, baseline: -0.2em, sym.circle.filled),
+      text(0.8em, color, baseline: -0.2em, sym.circle.stroked),
+      text(0.8em, color, baseline: -0.2em, sym.square.filled),
+      // text(color, [‣], baseline: 0pt), -- too small at 1em, changes spacing to go over 1em
+    ),
+  )
+
+  show: format-list-default_spacing
+
+  body
+}
+
+#let format-list-diamonds(color: black, indent:1em, body-indent: 0.5em, body) = {
+  set list(
+    indent: indent,           // indent bullets
+    body-indent: body-indent, // space between bullets and text
+    marker: (
+      text(.6em, color, [❖],  baseline: -0.22em),
+      text(.6em, color, font: "Noto Serif", [◈], baseline: -0.26em),
+      text(.6em, color, font: "Noto Serif", [⟐], baseline: -0.26em),
       // text(color, [⬥]),
       // text(color, [⬦]),
       // text(.8em, color, [♦],  baseline: 1pt),
     ),
   )
 
-  // Set margin between bullets for tight lists
-  show list.where(tight:true): set list(spacing: .6em)
-
-  // Set margin between bullets for non-tight lists
-  show list.where(tight:false): set list(spacing: 1.4em)
+  show: format-list-default_spacing
 
   body
 }
 
-#let format_enum_word(body) = {
+#let format-list-word(color: black, indent:0em, body-indent: .25in - 4.96pt, body) = {
+
   set list(
-    indent: 0em, // indent bullets
-    body-indent: 1.5em, // space between bullets and text
+    indent: indent,           // indent bullets
+    body-indent: body-indent, // space between bullets and text
     marker: (
-      place(text(1.3em, font: "Symbol", baseline: -0.07em)[•]),
-      place(text(1.5em, font: "Symbol", baseline: -0.17em)[◦]),
-      place(text(0.7em, font: "Symbol", baseline: 0.1em)[■]),
+      text(0.8em, color, baseline: -0.2em, sym.circle.filled),
+      text(0.8em, color, baseline: -0.2em, sym.circle.stroked),
+      text(0.8em, color, baseline: -0.2em, sym.square.filled),
     ),
   )
 
-  // Set margin between bullets for tight lists
-  show list.where(tight:true): set list(spacing: .5em)
-
-  // Set margin between bullets for non-tight lists
-  show list.where(tight:false): set list(spacing: 1.2em)
+  show: format-list-default_spacing
 
   body
 }
 
-#let format_enum_math(body) = {
+#let format-list-math(body) = {
   set list(
     indent: 1em, // indent bullets
     marker: ([-], [+]),
@@ -69,25 +71,37 @@
   body
 }
 
-#let format_enum_triangles(colors: (red.darken(45%), blue.darken(45%), yellow.darken(45%)), body) = {
+#let format-list-triangles(
+  colors: (red.darken(45%), blue.darken(45%), yellow.darken(45%)),
+  indent:1em, body-indent: 0.5em,
+  body
+) = {
   set list(
-    indent: 1em, // indent bullets
+    indent: indent,            // indent bullets
+    body-indent: body-indent,  // Text indent (not including marker width)
     marker: (
-      text(colors.at(0), 1em, [▶︎], baseline: -.7pt),
-      text(colors.at(1), 1em, [▶︎], baseline: -.7pt),
-      text(colors.at(2), 1em, [▶︎], baseline: -.7pt),
+      text(colors.at(0), 1em, [▶︎], baseline: -.1em),
+      text(colors.at(1), 1em, [▶︎], baseline: -.1em),
+      text(colors.at(2), 1em, [▶︎], baseline: -.1em),
     ),
   )
+
+  show: format-list-default_spacing
+
   body
 }
 
-#let format_enum_floral_hearts(color: black, body) = {
+#let format-list-floral-hearts(color: black, indent:1em, body-indent: 0.5em, body) = {
   set list(
-    indent: 1em, // indent bullets
+    indent: indent,            // indent bullets
+    body-indent: body-indent,  // Text indent (not including marker width)
     marker: (
-      text(size: .8em, color, [❦], baseline: .7pt),
-      text(size: 1.22em, color, font: "Zapf Dingbats", [❧], baseline: -1.5pt),
+      text(size: .8em, color, [❦], baseline: -.1em),
+      text(size: 1.0em, color, font: "Zapf Dingbats", [❧], baseline: -0pt),
     ),
   )
+
+  show: format-list-default_spacing
+
   body
 }

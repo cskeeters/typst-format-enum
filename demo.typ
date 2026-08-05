@@ -1,31 +1,31 @@
-#import "@local/format-enum:0.2.0": *
+#import "@local/format-list:0.3.0": *
 
 #{
-  align(center, text(size: 2em, weight: 900, [Typst Package for Enums]))
+  align(center, text(size: 2em, weight: 900, [Typst Package for Bullets]))
   v(1em)
 }
 
-*Package Name*: format-enum \
-*Package Version*: 0.2.0 \
+*Package Name*: format-list \
+*Package Version*: 0.3.0 \
 
 = Usage
 
 Import the package.
 
 ```typst
-#import "@local/format-enum:0.2.0": *
+#import "@local/format-list:0.3.0": *
 ```
 
-Use one of the following for format an enum
+Use one of the following for format an list
 
 ```typst
-#show: format_enum_word
-#show: format_enum_unicode.with(color: red.darken(45%))
-#show: format_enum_diamonds.with(color: red.darken(45%))
-#show: format_enum_floral_hearts.with(color: red.darken(45%))
+#show: format-list-word
+#show: format-list-unicode.with(color: red.darken(45%))
+#show: format-list-diamonds.with(color: red.darken(45%))
+#show: format-list-floral-hearts.with(color: red.darken(45%))
 ```
 
-Then make a enum (Bulleted List) as normal.
+Then make a list (Bulleted List) as normal.
 
 ```typst
 - Level 1
@@ -35,7 +35,8 @@ Then make a enum (Bulleted List) as normal.
 
 = Word (Black only)
 
-#show: format_enum_word
+// #context measure(text(0.8em, sym.circle.filled)).width
+#show: format-list-word.with(body-indent: .25in - 4.96pt) //
 
 - Level 1
   - Level 2
@@ -44,40 +45,38 @@ Then make a enum (Bulleted List) as normal.
 
 = Unicode
 
-#show: format_enum_unicode.with(color: red.darken(45%))
+#show: format-list-unicode.with(color: red.darken(45%))
 
 - Level 1
 - Level 1
   - Level 2
+  - Level 2
     - Level 3
-- Level 1
-- Level 1
 
 
 = Diamonds
 
-#show: format_enum_diamonds.with(color: red.darken(45%))
+#show: format-list-diamonds.with(color: red.darken(45%))
 
 - Level 1
   - Level 2
     - Level 3
 
-
 = Triangles
 
-#show: format_enum_triangles
+#show: format-list-triangles
 
 - Level 1
   - Level 2
     - Level 3
 
 ```typst
-#show: format_enum_triangles.with(colors: (purple, red, blue))
+#show: format-list-triangles.with(colors: (purple, red, blue))
 ```
 
 = Floral Hearts
 
-#show: format_enum_floral_hearts.with(color: red.darken(45%))
+#show: format-list-floral-hearts.with(color: red.darken(45%))
 
 - Level 1
   - Level 2

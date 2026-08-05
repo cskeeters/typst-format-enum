@@ -1,18 +1,18 @@
-A typst library for formatting enumerated lists.  See [demo.pdf](demo.pdf) for an example.
+A typst library for formatting bulleted lists.  See [demo.pdf](demo.pdf) for an example.
 
 # Usage
 
 Import the package.
 
 ```typst
-#import "@local/format-enum:0.2.0": *
+#import "@local/format-list:0.3.0": *
 ```
 
-Use one of the following for format an enum
+Use one of the following to format a bulleted list
 
 ```typst
-#show: format_enum_word
-#show: format_enum_unicode.with(color: red.darken(45%))
-#show: format_enum_diamonds.with(color: red.darken(45%))
-#show: format_enum_floral_hearts.with(color: red.darken(45%))
+#show: format-list-word
+#show: format-list-unicode.with(color: red.darken(45%))
+#show: format-list-diamonds.with(color: red.darken(45%))
+#show: format-list-floral-hearts.with(color: red.darken(45%))
 ```
